@@ -1,6 +1,12 @@
 # ljs-s-timeline — AI 使用指南
 
-> 配套类型声明：`index.d.ts` ｜ 版本以 package.json 为准
+> 配套类型声明：`index.d.ts` ｜ 版本以 package.json 为准 ｜ 在线版：https://ljs-y.github.io/ljs-vue3/ai/ljs-s-timeline.md
+
+## 演示与效果
+
+- 效果图：https://gitee.com/ljs-plug-in/nv3-s-timeline/raw/master/docs/demo.png （蛇形折返 4 列布局，彩色节点 + 曲线连接）
+- 可运行演示源码：仓库根 `src/App.vue`（15 条数据 + label/date/content 插槽用法）：https://gitee.com/ljs-plug-in/nv3-s-timeline/blob/master/src/App.vue
+- 本地跑演示：仓库根 `npm i && npm run dev`
 
 ## 一句话定位
 
