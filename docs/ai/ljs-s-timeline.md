@@ -59,7 +59,7 @@ const LjsTimelineS = Ts.LjsTimelineS;   // 局部使用（named import 不可靠
 | 节点样式 | `:pointHeight="20"` `:pointCenterHeight="12"` `pointColor`；单项覆盖用数据字段 `LJS_S_point_color` |
 | 权重变宽 | 数据项 `LJS_S_weight: 2`（未配=1，超出 rowNum 钳制，非正数按 1） |
 | 线样式 | `:lineSize="4"` `:lineColor="'#CCC'"` |
-| 线流光 | `:flow="true"`（默认开） `:flowColor="'#409EFF'"`（高亮色，默认空=跟随线色） `:flowDuration="2"`（秒，= 光点走一行耗时，全程 = 值 × 行数，越大越慢）。单光点沿数据顺序方向扫过全程后循环；底线降为 40% 透明度衬托光点；单一子路径全程连续不分段；flow=false 时为纯实线（全透明度） |
+| 线流光 | `:flow="true"`（默认开） `:flowColor="'#409EFF'"`（高亮色，默认空=跟随线色） `:flowDuration="3"`（秒，= 光点走一行耗时，全程 = 值 × 行数，越大越慢）。单光点沿数据顺序方向扫过全程后循环；底线降为 40% 透明度衬托光点；单一子路径全程连续不分段；flow=false 时为纯实线（全透明度） |
 | 弯角 | `:curveRatio="8"`（容器宽百分比，钳制 4~15） |
 | 项偏移 | `:itemMarginLeft="'10px'"`（⚠️ 仅支持 ≥0；负数会把内容移出行边界、被 overflow:hidden 截掉，组件自动钳为 0） |
 
