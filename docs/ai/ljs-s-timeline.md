@@ -62,6 +62,23 @@ const LjsTimelineS = Ts.LjsTimelineS;   // 局部使用（named import 不可靠
 | 线流光 | `:flow="true"`（默认开） `:flowColor="'#409EFF'"`（高亮色，默认空=跟随线色） `:flowDuration="3"`（秒，= 光点走一行耗时，全程 = 值 × 行数，越大越慢）。单光点沿数据顺序方向扫过全程后循环；底线降为 40% 透明度衬托光点；单一子路径全程连续不分段；flow=false 时为纯实线（全透明度） |
 | 弯角 | `:curveRatio="8"`（容器宽百分比，钳制 4~15） |
 | 项偏移 | `:itemMarginLeft="'10px'"`（⚠️ 仅支持 ≥0；负数会把内容移出行边界、被 overflow:hidden 截掉，组件自动钳为 0） |
+| 项右内边距 | `:itemPaddingRight="'20px'"`（默认 20px；H5 窄屏建议 8px 减少中文折行，负数钳为 0px） |
+| H5 响应式 | `:responsive="true"`（默认开）：容器 <768px 自动降列（≥480 最多 3 列、<480 最多 2 列），弯角宽度自动提升下限避免竖长弧；宽容器/SSR/Node 不生效 |
+
+### H5 窄屏适配（v3.0.1）
+
+移动端浏览器场景**无需额外配置**——`responsive` 默认开，容器变窄时自动降列、弯角自动优化。想进一步减少中文折行可传 `itemPaddingRight="8px"`：
+
+```vue
+<LjsTimelineS :data="list" itemPaddingRight="8px">
+  <template #default="{ row }">
+    <div>{{ row.label }}</div>
+    <div class="date">{{ row.date }}</div>
+  </template>
+</LjsTimelineS>
+```
+
+实现基于 ResizeObserver 监听容器宽度，SSR/Node 直导时无容器宽度、自动回退静态 rowNum/curveRatio（保持 Node 安全）。断点：≥768px 用原 rowNum；480~767px 最多 3 列；<480px 最多 2 列。关闭自适应传 `:responsive="false"`。
 
 
 ## 最小可运行示例
@@ -104,11 +121,12 @@ const list = ref([
 | `:rowNum="'4px'"` / 以为是宽度 | `:rowNum="4"`（数字，权重容量） | 是数量不是尺寸 |
 | `:lineSize="'4'"` 字符串 | 数字 `4` | 类型是 Number |
 | 不传 data | 必传 | watch 访问 `data.length` 无判空 |
+| H5 上每行还是 4 项挤成一团 | 确认 `responsive` 未被设为 false；容器宽度是否 ≥768px | 响应式只在容器 <768px 时降列，宽容器不降 |
 
 ## 版本兼容与已知坑
 
 - Vue3 纯组件；样式需手动 import。
-- v3 零 DOM 测量（SSR/Node 直导安全，UMD 产物内置 document 守卫）；点层恒为正圆，线层 viewBox 自适应容器宽。
+- SSR/Node 直导安全（UMD 产物内置 document 守卫；响应式 ResizeObserver 仅在浏览器 mounted 后挂载，SSR/Node 无容器宽度自动回退静态列数/弯角）；点层恒为正圆，线层 viewBox 自适应容器宽。
 - 行高固定后弯角几何恒定（ry=rowHeight/2），不同行弧度一致。
 - 线层 overflow visible（弯角贴边不裁）。线流光 = 单光点扫全程（pathLength=1 归一化，光点占比 0.12/行数钳 0.03~0.12，无彗星/渐变叠层），尊重 prefers-reduced-motion；环为静态圆环。
 - 点与内容对齐语义：圆圈**左缘**对齐项内容左缘（圆心 = 项左缘 + pointHeight/2），标题类内容无需额外缩进。
